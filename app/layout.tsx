@@ -57,9 +57,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/images/narendar-logo.png',
-        width: 1200,
-        height: 1200,
-        alt: 'Narendar Home Tuitions logo',
+        width: 1536,
+        height: 1024,
+        alt: 'Narendar Home Tuitions Tellapur logo',
       },
     ],
   },
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#053067',
+  themeColor: '#0A2C66',
   width: 'device-width',
   initialScale: 1,
 }

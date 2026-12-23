@@ -3,10 +3,11 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { GraduationCap, Menu, Phone, UserPlus, X } from 'lucide-react'
+import { GraduationCap, Menu, UserPlus, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { PHONE_TEL } from './site-data'
+import { WHATSAPP_URL } from './site-data'
+import { WhatsappIcon } from './whatsapp-icon'
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
@@ -46,14 +47,18 @@ export function Navbar() {
           : 'bg-transparent',
       )}
     >
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
-        <Link href="/" className="flex items-center gap-2" aria-label="Narendar Home Tuitions home">
+      <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-24 lg:px-8">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center rounded-2xl bg-background p-1.5 shadow-sm ring-1 ring-border/60"
+          aria-label="Narendar Home Tuitions Tellapur home"
+        >
           <Image
             src="/images/narendar-logo.png"
-            alt="Narendar Home Tuitions"
-            width={140}
-            height={140}
-            className="h-14 w-auto lg:h-16"
+            alt="Narendar Home Tuitions Tellapur"
+            width={240}
+            height={160}
+            className="h-14 w-auto sm:h-16 lg:h-[76px]"
             priority
           />
         </Link>
@@ -73,12 +78,12 @@ export function Navbar() {
 
         <div className="hidden items-center gap-2 lg:flex">
           <Button
-            render={<a href={PHONE_TEL} />}
+            render={<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" />}
             variant="outline"
             className="h-11 gap-2 rounded-full border-brand/25 bg-background px-4 text-sm font-semibold text-brand hover:bg-secondary"
           >
-            <Phone className="size-4" />
-            Call
+            <WhatsappIcon className="size-4" />
+            WhatsApp
           </Button>
           <Button
             render={<Link href="/join-tutor" />}
@@ -111,7 +116,7 @@ export function Navbar() {
       {/* Mobile menu */}
       <div
         className={cn(
-          'fixed inset-x-0 top-16 z-40 origin-top border-b border-border bg-background px-4 pb-6 pt-2 shadow-lg transition-all duration-300 lg:hidden',
+          'fixed inset-x-0 top-20 z-40 origin-top border-b border-border bg-background px-4 pb-6 pt-2 shadow-lg transition-all duration-300 lg:hidden',
           open ? 'visible opacity-100' : 'invisible -translate-y-2 opacity-0',
         )}
       >
@@ -130,13 +135,13 @@ export function Navbar() {
         </ul>
         <div className="mt-3 flex flex-col gap-2">
           <Button
-            render={<a href={PHONE_TEL} />}
+            render={<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" />}
             onClick={() => setOpen(false)}
             variant="outline"
             className="h-12 w-full gap-2 rounded-full border-brand/25 bg-background text-base font-semibold text-brand hover:bg-secondary"
           >
-            <Phone className="size-4" />
-            Call
+            <WhatsappIcon className="size-4" />
+            WhatsApp
           </Button>
           <Button
             render={<Link href="/join-parent" />}

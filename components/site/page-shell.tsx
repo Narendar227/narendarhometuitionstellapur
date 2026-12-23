@@ -8,7 +8,7 @@ export function PageShell({ children }: { children: ReactNode }) {
   return (
     <>
       <Navbar />
-      <main className="pt-16 lg:pt-20">
+      <main className="pt-20 lg:pt-24">
         {children}
         <Contact />
       </main>

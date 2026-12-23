@@ -1,11 +1,12 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import { CheckCircle2, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react'
+import { CheckCircle2, Mail, MapPin, Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ScrollReveal } from './scroll-reveal'
 import { SectionHeading } from './section-heading'
-import { LOCATION, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from './site-data'
+import { LOCATION, PHONE_DISPLAY, WHATSAPP_NUMBER, WHATSAPP_URL } from './site-data'
+import { WhatsappIcon } from './whatsapp-icon'
 
 export function Contact() {
   const [submitted, setSubmitted] = useState(false)
@@ -20,7 +21,7 @@ export function Contact() {
     const message = String(data.get('message') || '')
 
     const text = `Hi Narendar Home Tuitions Tellapur,\n\nName: ${name}\nPhone: ${phone}\nClass: ${grade}\nSubject: ${subject}\nMessage: ${message}`
-    window.open(`https://wa.me/916304079622?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer')
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer')
     setSubmitted(true)
   }
 
@@ -49,18 +50,7 @@ export function Contact() {
               <ul className="mt-7 flex flex-col gap-5">
                 <li className="flex items-start gap-4">
                   <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-foreground/10 text-gold">
-                    <Phone className="size-5" />
-                  </span>
-                  <div>
-                    <p className="text-xs uppercase tracking-wide text-brand-foreground/70">Call us</p>
-                    <a href={PHONE_TEL} className="text-lg font-semibold hover:text-gold">
-                      {PHONE_DISPLAY}
-                    </a>
-                  </div>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-foreground/10 text-gold">
-                    <MessageCircle className="size-5" />
+                    <WhatsappIcon className="size-5" />
                   </span>
                   <div>
                     <p className="text-xs uppercase tracking-wide text-brand-foreground/70">WhatsApp</p>
@@ -76,6 +66,15 @@ export function Contact() {
                 </li>
                 <li className="flex items-start gap-4">
                   <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-foreground/10 text-gold">
+                    <WhatsappIcon className="size-5" />
+                  </span>
+                  <div>
+                    <p className="text-xs uppercase tracking-wide text-brand-foreground/70">Phone</p>
+                    <p className="text-lg font-semibold">{PHONE_DISPLAY}</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-4">
+                  <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-foreground/10 text-gold">
                     <MapPin className="size-5" />
                   </span>
                   <div>
@@ -87,20 +86,10 @@ export function Contact() {
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button
-  render={<a href={PHONE_TEL} />}
-  nativeButton
-  className="h-12 flex-1 gap-2 rounded-full bg-gold text-base font-semibold text-gold-foreground hover:bg-gold/90"
+                  render={<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" />}
+                  className="h-12 w-full gap-2 rounded-full bg-gold text-base font-semibold text-gold-foreground hover:bg-gold/90"
                 >
-                  <Phone className="size-4" />
-                  Call Now
-                </Button>
-                <Button
-  render={<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" />}
-  nativeButton
-  variant="outline"
-                  className="h-12 flex-1 gap-2 rounded-full border-brand-foreground/30 bg-transparent text-base font-semibold text-brand-foreground hover:bg-brand-foreground/10 hover:text-brand-foreground"
-                >
-                  <MessageCircle className="size-4" />
+                  <WhatsappIcon className="size-4" />
                   WhatsApp
                 </Button>
               </div>
@@ -117,13 +106,19 @@ export function Contact() {
                   </span>
                   <h3 className="font-serif text-2xl font-semibold text-brand">Thank you!</h3>
                   <p className="max-w-sm text-sm text-muted-foreground">
-                    Your details are ready in WhatsApp. If it didn’t open, please call us directly at{' '}
-                    <a href={PHONE_TEL} className="font-semibold text-brand">
+                    Your details are ready in WhatsApp. If it didn’t open, please message us directly at{' '}
+                    <a
+                      href={WHATSAPP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-brand"
+                    >
                       {PHONE_DISPLAY}
                     </a>
                     .
                   </p>
                   <Button
+                    nativeButton
                     onClick={() => setSubmitted(false)}
                     variant="outline"
                     className="mt-2 h-11 rounded-full px-6"
@@ -198,6 +193,7 @@ export function Contact() {
                   </div>
 
                   <Button
+                    nativeButton
                     type="submit"
                     className="mt-2 h-13 gap-2 rounded-full bg-brand text-base font-semibold text-brand-foreground hover:bg-brand/90"
                   >
